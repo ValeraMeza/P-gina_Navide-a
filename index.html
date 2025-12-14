@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Feliz Navidad - Deseos a Santa</title>
     <style>
-        /* --- VARIABLES Y CONFIGURACIÓN --- */
+        
         :root {
             --forest-dark: #152925;
             --forest-light: #2F5E55;
@@ -15,7 +15,7 @@
             --berry-dark: #6A2C2C;
             --snow-white: #F0F4F8;
             
-            /* Fuentes del Sistema */
+           
             --font-serif: "Georgia", "Times New Roman", Times, serif;
             --font-sans: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
         }
@@ -34,7 +34,7 @@
             box-sizing: border-box;
         }
 
-        /* --- TARJETA PRINCIPAL --- */
+      
         .main-card {
             background-color: var(--cream-paper);
             width: 100%;
@@ -60,7 +60,7 @@
             padding: 2rem;
         }
 
-        /* --- TIPOGRAFÍA Y CABECERA --- */
+        
         .card-header h1 {
             font-family: var(--font-serif);
             color: var(--gold-accent);
@@ -94,7 +94,7 @@
             margin-top: 0;
         }
 
-        /* --- ELEMENTOS DECORATIVOS --- */
+     
         .header-star {
             position: absolute;
             top: 1.5rem;
@@ -123,7 +123,7 @@
             font-size: 1.125rem;
         }
 
-        /* --- FORMULARIO E INPUTS --- */
+      
         .input-group {
             margin-bottom: 2rem;
         }
@@ -165,7 +165,7 @@
             box-shadow: 0 0 0 1px var(--gold-accent);
         }
 
-        /* --- BOTONES --- */
+        
         .btn-christmas {
             background-color: var(--berry-red);
             color: white;
@@ -214,7 +214,7 @@
             opacity: 1;
         }
 
-        /* --- LISTA DE DESEOS --- */
+    
         .wish-list-container {
             display: flex;
             flex-direction: column;
@@ -223,7 +223,7 @@
             overflow-y: auto;
             padding-right: 0.5rem;
             padding-left: 0.25rem;
-            min-height: 50px; /* Asegura espacio mínimo */
+            min-height: 50px; 
         }
 
         .empty-message {
@@ -245,7 +245,7 @@
             box-shadow: 0 1px 2px rgba(0,0,0,0.05);
             transition: all 0.3s ease;
             animation: fadeIn 0.6s ease-out;
-            flex-shrink: 0; /* Evita que se aplasten */
+            flex-shrink: 0; 
         }
 
         .wish-card:hover {
@@ -259,7 +259,7 @@
             font-size: 1.125rem;
             line-height: 1.4;
             margin: 0;
-            word-wrap: break-word; /* Evita desbordamiento de texto largo */
+            word-wrap: break-word; 
         }
 
         .wish-footer {
@@ -288,12 +288,12 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* --- SCROLLBAR --- */
+       
         .custom-scrollbar::-webkit-scrollbar { width: 6px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: rgba(0,0,0,0.05); border-radius: 10px; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: var(--gold-accent); border-radius: 10px; }
 
-        /* --- AMBIENTE (NIEVE Y FONDO) --- */
+       
         .village-container {
             position: fixed;
             bottom: 0;
@@ -367,15 +367,15 @@
 </head>
 <body>
 
-    <!-- Fondo Animado (Nieve y Polvo Dorado) -->
+  
     <div id="snow-container"></div>
     
-    <!-- Partículas doradas -->
+    
     <div class="gold-dust pos-1"></div>
     <div class="gold-dust pos-2"></div>
     <div class="gold-dust pos-3"></div>
 
-    <!-- Paisaje de Villa Navideña (SVG) -->
+    
     <div class="village-container">
         <svg viewBox="0 0 1000 350" preserveAspectRatio="xMidYMax slice" class="village-svg">
             <defs>
@@ -407,7 +407,7 @@
                 </filter>
             </defs>
 
-            <!-- Elementos del paisaje -->
+          
             <g transform="translate(0, 20)">
                 <path d="M50 350 L100 200 L150 350 Z" fill="url(#treeGradient)" opacity="0.7" />
                 <path d="M300 350 L350 220 L400 350 Z" fill="url(#treeGradient)" opacity="0.6" />
@@ -464,10 +464,10 @@
         </svg>
     </div>
 
-    <!-- TARJETA PRINCIPAL -->
+   
     <div class="main-card">
         
-        <!-- Cabecera -->
+       
         <div class="card-header">
             <span class="header-star star-left">✦</span>
             <span class="header-star star-right">✦</span>
@@ -475,7 +475,7 @@
             <p>LISTA DE DESEOS OFICIAL</p>
         </div>
 
-        <!-- Contenido -->
+        
         <div class="card-body">
             <div class="input-group">
                 <label for="wishInput" class="input-label">Tu carta a Santa Claus</label>
@@ -529,11 +529,11 @@
             const snowflake = document.createElement('div');
             snowflake.classList.add('snowflake');
             
-            // Elegir copo y posición
+            
             snowflake.innerHTML = snowTypes[Math.floor(Math.random() * snowTypes.length)];
             snowflake.style.left = Math.random() * 100 + 'vw';
             
-            // Duración y tamaño aleatorio
+            
             const fallDuration = Math.random() * 7 + 5; 
             const swayDuration = Math.random() * 3 + 2; 
             
@@ -545,13 +545,13 @@
 
             snowContainer.appendChild(snowflake);
 
-            // Eliminar copo al terminar
+            
             setTimeout(() => {
                 snowflake.remove();
             }, fallDuration * 1000);
         }
 
-        // Generar nieve constante
+        
         setInterval(createSnowflake, 150);
 
         function addWish() {
@@ -572,7 +572,7 @@
             
             wishes.unshift(newWish);
             
-            // Intento seguro de guardar en localStorage
+           
             try {
                 localStorage.setItem('santaWishes', JSON.stringify(wishes));
             } catch (e) {
@@ -582,7 +582,7 @@
             input.value = "";
             renderWishes(wishes);
             
-            // Feedback visual en el botón
+          
             const btn = document.querySelector('.btn-christmas');
             const originalContent = btn.innerHTML;
             
@@ -607,23 +607,21 @@
         function renderWishes(wishes) {
             const listContainer = document.getElementById('wishList');
             
-            // Limpiamos todo el contenido anterior
+            
             listContainer.innerHTML = '';
 
-            // LÓGICA CORREGIDA:
-            // Si no hay deseos, creamos el mensaje de "Vacío" dinámicamente.
-            // Así evitamos errores de referencia a elementos borrados.
+            
             if (wishes.length === 0) {
                 listContainer.innerHTML = '<div class="empty-message">La lista está vacía por ahora...</div>';
                 return;
             }
 
-            // Si hay deseos, los recorremos y creamos las tarjetas
+            
             wishes.forEach(wish => {
                 const card = document.createElement('div');
                 card.className = 'wish-card';
                 
-                // Usamos innerHTML para estructurar la tarjeta
+              
                 card.innerHTML = `
                     <p class="wish-text">${wish.text.replace(/\n/g, '<br>')}</p>
                     <div class="wish-footer">
